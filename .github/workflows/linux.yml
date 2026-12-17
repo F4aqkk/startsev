@@ -1,0 +1,16 @@
+name: Проверка Linux
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: "2026-12-17"
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
